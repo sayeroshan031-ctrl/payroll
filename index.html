@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقوق و دستمزد</title>
+<!--
+  نسخهٔ اصلاح‌شده — ۱۵ آذر ۱۴۰۵ (بر مبنای فایل اصلی Index.html)
+  رفع نقص‌های فرمول:
+  ۱) بیمهٔ تأمین اجتماعی دیگر عدد دستی نیست: ۷٪ حقوق مشمول بیمه، خودکار.
+     مبنای مشمول بیمه = مزد + مسکن + خواربار + اولاد + پشت‌لیستی + شیفت + اضافه‌کاری
+     (حق تأهل و حق ناهاری مشمول بیمه نیستند). نرخ از پارامترها قابل تغییر است.
+  ۲) مالیات حقوق پلکانی ۱۴۰۵ اضافه شد (معافیت ماهانه ۴۰٬۰۰۰٬۰۰۰ تومان؛
+     ۴۰ تا ۸۰ میلیون ۱۰٪، ۸۰ تا ۱۰۰ میلیون ۱۵٪، ۱۰۰ تا ۱۲۰ میلیون ۲۰٪،
+     ۱۲۰ تا ۱۴۰ میلیون ۲۵٪، بالای ۱۴۰ میلیون ۳۰٪).
+     مبنای مشمول مالیات = کل مزایا − ۲/۷ بیمه (طبق بخشنامهٔ سازمان امور مالیاتی).
+  ۳) مرخصی مازاد دیگر اضافه‌کاری را نمی‌خورد: اضافه‌کاری کامل با ضریب ۱٫۴
+     سر جایش می‌ماند و مرخصی مازاد جدا، به نرخ عادی ساعتی، کسر می‌شود.
+  ۴) اگر مرخصی مازاد از اضافه‌کاری بیشتر باشد، باقیمانده‌اش هم کسر می‌شود
+     (قبلاً فقط هشدار می‌داد و خالص را بیشتر از واقع نشان می‌داد).
+  ۵) «مرخصی مجاز» را می‌شود صفر کرد (قبلاً صفر خودکار به ۲۰ برمی‌گشت).
+  ۶) نرخ ساعتی همیشه = مزد ماهانه ÷ ۳۰ ÷ ساعت روزانه (مبنای قانونی ۳۰ روز است؛
+     پارامتر «تعداد روز ماه» حذف شد).
+  ۷) تاریخچه عکس لحظه شد: هر ماه با خط‌های محاسبه‌شده‌اش ذخیره می‌شود و
+     باز کردن ماه قدیمی، مقادیر ذخیره‌شده را نشان می‌دهد نه محاسبهٔ دوباره با
+     تنظیمات امروز.
+  ۸) هر خط به تومان صحیح گرد می‌شود و بعد جمع می‌شود، تا جمع خط‌ها با جمع کل بخواند.
+  داده‌های ذخیره‌شدهٔ نسخهٔ قبلی (کلید payroll_v1) بدون تغییر خوانده می‌شوند.
+-->
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1b2430;--mut:#6b7686;--pri:#1f6feb;--ok:#13795b;--bad:#c0392b;--bd:#dde3ea}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#1a212b;--tx:#e8edf3;--mut:#92a0b3;--pri:#5b9dff;--ok:#3ecf9e;--bad:#ff7b6b;--bd:#2c3644}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Vazirmatn",system-ui,sans-serif;font-size:15px;line-height:1.6}
+header{padding:14px 16px 6px;font-size:18px;font-weight:700}
+.tabs{display:flex;gap:8px;padding:8px 12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+main{padding:0 12px 40px;max-width:560px;margin:auto}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input{direction:ltr;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{padding:11px 14px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:inherit;font-weight:600;width:100%;margin-top:10px}
+.btn.sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.btn.del{background:var(--bad)}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 2px;border-bottom:1px dashed var(--bd)}
+td:last-child{text-align:left;font-weight:600;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.tot td{border-bottom:0;font-size:17px;padding-top:12px}
+.warn{background:#fff4d6;color:#7a5a00;border-radius:10px;padding:9px 11px;margin-top:10px;font-size:13px}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.hist{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.hist span{flex:1}
+.hist button{padding:7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;font-size:13px}
+#toast.show{opacity:.95}
+</style>
+</head>
+<body>
+<header>محاسبه حقوق و دستمزد</header>
+<div class="tabs">
+  <button id="t1" class="on" onclick="tab(1)">محاسبه ماهانه</button>
+  <button id="t2" onclick="tab(2)">تنظیمات ثابت</button>
+</div>
+<main>
+
+<!-- ماهانه -->
+<section id="s1" class="on">
+  <div class="card">
+    <h3>ماه</h3>
+    <div class="row">
+      <select id="mMonth"></select>
+      <input id="mYear" inputmode="numeric" placeholder="سال">
+    </div>
+  </div>
+  <div class="card">
+    <h3>ورودی‌های این ماه</h3>
+    <label>اضافه‌کاری (ساعت)</label><input id="ot" inputmode="decimal" placeholder="0">
+    <label>مرخصی استفاده‌شده (ساعت)</label><input id="leave" inputmode="decimal" placeholder="0">
+    <div class="row">
+      <div><label>ناهار خورده‌شده (تعداد)</label><input id="eaten" inputmode="numeric" placeholder="0"></div>
+      <div><label>ناهار تعلق‌گرفته (تعداد)</label><input id="entitled" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <label>مساعده (کسر)</label><input id="advance" inputmode="decimal" placeholder="0">
+    <div class="hint">حقوق پایه و مزایای ثابت همیشه برای ماه کامل محاسبه می‌شود. نرخ ساعتی بر مبنای ۳۰ روز است.</div>
+  </div>
+  <div class="card" id="result"></div>
+  <button class="btn" onclick="saveMonth()">ذخیره این ماه در تاریخچه</button>
+
+  <div class="card" style="margin-top:14px">
+    <h3>تاریخچه</h3>
+    <div id="hist"></div>
+  </div>
+</section>
+
+<!-- ثابت -->
+<section id="s2">
+  <div class="card">
+    <h3>مزایا (ماهانه)</h3>
+    <div id="fxEarn"></div>
+  </div>
+  <div class="card">
+    <h3>کسورات ثابت</h3>
+    <div id="fxDed"></div>
+    <div class="hint">بیمهٔ تأمین اجتماعی و مالیات حقوق خودکار حساب می‌شوند (پارامترهای محاسبه را ببینید) و اینجا ورودی دستی ندارند.</div>
+  </div>
+  <div class="card">
+    <h3>پارامترهای محاسبه</h3>
+    <div id="fxPar"></div>
+    <div class="hint">ساعت کار روزانه ۷٫۳۳ و ضریب اضافه‌کاری ۱٫۴ طبق قانون کار است. نرخ ساعتی همیشه = مزد ماهانه ÷ ۳۰ ÷ ساعت روزانه. بیمه، درصدی از حقوق مشمول بیمه است و مالیات، پلکانی ۱۴۰۵ (معافیت ماهانه ۴۰ میلیون تومان) روی کل مزایا پس از کسر ۲/۷ بیمه حساب می‌شود.</div>
+  </div>
+  <button class="btn" onclick="saveFixed()">ذخیره تنظیمات ثابت</button>
+
+  <div class="card" style="margin-top:14px">
+    <h3>پشتیبان‌گیری و بازیابی</h3>
+    <button class="btn sec" onclick="backup()">گرفتن پشتیبان (کپی متن)</button>
+    <textarea id="bk" rows="4" placeholder="متن پشتیبان اینجا ظاهر می‌شود. برای بازیابی، متن را اینجا بچسبانید." style="margin-top:8px;direction:ltr"></textarea>
+    <button class="btn sec" onclick="restore()">بازیابی از متن</button>
+    <button class="btn del" onclick="wipe()">پاک کردن همه اطلاعات</button>
+  </div>
+</section>
+
+</main>
+<div id="toast"></div>
+
+<script>
+var KEY='payroll_v1';
+var MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var EARN=[['base','مزد ماهانه'],['marriage','حق تأهل'],['housing','حق مسکن'],['grocery','خواربار'],['child','حق اولاد (برای هر فرزند)'],['childCount','تعداد فرزند'],['seniority','پشت لیستی'],['shift','حق شیفت'],['lunchRate','حق ناهاری (برای هر وعده)']];
+var DED=[['insSup','بیمه تکمیلی'],['installment','قسط']];
+var PAR=[['hpd','ساعت کار روزانه',7.33],['otCoef','ضریب اضافه‌کاری',1.4],['leaveFree','مرخصی مجاز بدون کسر (ساعت)',20],['insRate','نرخ بیمهٔ کارگر (درصد)',7],['taxExempt','سقف معافیت مالیاتی ماهانه (تومان)',40000000],['unit','واحد پول (متن)','تومان']];
+
+var db={fixed:{},history:{},draft:{}};
+try{var raw=localStorage.getItem(KEY);if(raw)db=Object.assign(db,JSON.parse(raw))}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('ذخیره‌سازی در این مرورگر ممکن نیست')}}
+
+function $(i){return document.getElementById(i)}
+function num(v){
+  if(v==null)return 0;
+  v=String(v).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776})
+             .replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632})
+             .replace(/[,٬،\s]/g,'').replace(/٫/g,'.');
+  var n=parseFloat(v);return isNaN(n)?0:n;
+}
+function fmt(n){return Math.round(n).toLocaleString('fa-IR')}
+function fh(n){return (Math.round(n*100)/100).toLocaleString('fa-IR')}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
+function tab(n){
+  [1,2].forEach(function(i){$('s'+i).classList.toggle('on',i===n);$('t'+i).classList.toggle('on',i===n)});
+}
+
+function buildFixed(){
+  function mk(list,box){
+    $(box).innerHTML=list.map(function(f){
+      var v=db.fixed[f[0]];if(v==null)v='';
+      return '<label>'+f[1]+'</label><input id="fx_'+f[0]+'" inputmode="decimal" value="'+v+'">';
+    }).join('');
+  }
+  mk(EARN,'fxEarn');mk(DED,'fxDed');
+  $('fxPar').innerHTML=PAR.map(function(f){
+    var v=db.fixed[f[0]];if(v==null)v=f[2];
+    return '<label>'+f[1]+'</label><input id="fx_'+f[0]+'" '+(f[0]==='unit'?'style="direction:rtl"':'inputmode="decimal"')+' value="'+v+'">';
+  }).join('');
+}
+function saveFixed(){
+  EARN.concat(DED).forEach(function(f){db.fixed[f[0]]=num($('fx_'+f[0]).value)});
+  PAR.forEach(function(f){
+    var raw=String($('fx_'+f[0]).value).trim();
+    // صفر عدد معتبری است (مثلاً مرخصی مجاز صفر)؛ فقط فیلد خالی به پیش‌فرض برمی‌گردد
+    db.fixed[f[0]]=f[0]==='unit'?(raw||'تومان'):(raw==='' ? f[2] : num(raw));
+  });
+  persist();calc();toast('تنظیمات ذخیره شد');
+}
+function F(k){
+  var v=db.fixed[k];
+  if(v==null){var p=PAR.filter(function(x){return x[0]===k})[0];return p?p[2]:0}
+  return v;
+}
+
+// ماه
+$('mMonth').innerHTML=MONTHS.map(function(m,i){return '<option value="'+i+'">'+m+'</option>'}).join('');
+var MIN=['ot','leave','eaten','entitled','advance'];
+var viewSnap=null; // وقتی ماه ذخیره‌شده‌ای باز می‌شود، مقادیر ذخیره‌شده‌اش نشان داده می‌شود
+function loadDraft(){
+  var d=db.draft||{};
+  $('mMonth').value=d.month!=null?d.month:8;
+  $('mYear').value=d.year||'1405';
+  MIN.forEach(function(k){$(k).value=d[k]!=null?d[k]:''});
+}
+function saveDraft(){
+  var d={month:$('mMonth').value,year:$('mYear').value};
+  MIN.forEach(function(k){d[k]=$(k).value});
+  db.draft=d;persist();
+}
+['mMonth','mYear'].concat(MIN).forEach(function(k){
+  $(k).addEventListener('input',function(){viewSnap=null;saveDraft();calc()});
+  $(k).addEventListener('change',function(){viewSnap=null;saveDraft();calc()});
+});
+
+// مالیات پلکانی حقوق ۱۴۰۵ (ماهانه، تومان): معافیت تا سقف، بعد ۱۰٪ تا ۸۰م، ۱۵٪ تا ۱۰۰م، ۲۰٪ تا ۱۲۰م، ۲۵٪ تا ۱۴۰م، ۳۰٪ بالاتر
+function tax1405(base){
+  var ex=F('taxExempt');
+  var steps=[[80000000,0.10],[100000000,0.15],[120000000,0.20],[140000000,0.25],[Infinity,0.30]];
+  var prev=ex,t=0;
+  for(var i=0;i<steps.length;i++){
+    if(base<=prev)break;
+    var up=Math.min(base,steps[i][0]);
+    t+=(up-prev)*steps[i][1];prev=steps[i][0];
+  }
+  return t;
+}
+
+function compute(m){
+  var hpd=F('hpd');if(!(hpd>0))hpd=7.33;
+  var coef=F('otCoef'),free=F('leaveFree');
+  var hourly=F('base')/30/hpd; // مبنای قانونی همیشه ۳۰ روز است
+  var otRate=hourly*coef;
+  var leave=num(m.leave),ot=num(m.ot);
+  var excess=Math.max(0,leave-free);
+  var otPay=ot*otRate;        // اضافه‌کاری کامل، سر جایش می‌ماند
+  var leaveDed=excess*hourly; // مرخصی مازاد جدا، به نرخ عادی ساعتی کسر می‌شود
+  var lunchDiff=num(m.entitled)-num(m.eaten);
+  var e={
+    'مزد ماهانه':F('base'),
+    'حق تأهل':F('marriage'),
+    'حق مسکن':F('housing'),
+    'خواربار':F('grocery'),
+    'حق اولاد':F('child')*F('childCount'),
+    'پشت لیستی':F('seniority'),
+    'حق شیفت':F('shift'),
+    'حق ناهاری':lunchDiff*F('lunchRate'),
+    'اضافه‌کاری':otPay
+  };
+  // بیمه: درصدی از حقوق مشمول بیمه = مزد + مسکن + خواربار + اولاد + پشت‌لیستی + شیفت + اضافه‌کاری
+  // حق تأهل و حق ناهاری مشمول بیمه نیستند.
+  var insurable=F('base')+F('housing')+F('grocery')+F('child')*F('childCount')+F('seniority')+F('shift')+otPay;
+  var ins=insurable*F('insRate')/100;
+  // مالیات: روی کل مزایا، پس از کسر ۲/۷ بیمه از مبنای مشمول
+  var grossAll=0;for(var k in e)grossAll+=e[k];
+  var taxBase=Math.max(0,grossAll-ins*2/7);
+  var tax=tax1405(taxBase);
+  var d={
+    'بیمه تأمین اجتماعی':ins,
+    'بیمه تکمیلی':F('insSup'),
+    'قسط':F('installment'),
+    'مالیات حقوق':tax,
+    'مساعده':num(m.advance)
+  };
+  if(leaveDed>0)d['کسر مرخصی مازاد']=leaveDed;
+  // هر خط به تومان صحیح گرد شود، بعد جمع — تا جمع خط‌ها با جمع کل بخواند
+  var te=0,td=0;
+  for(k in e){e[k]=Math.round(e[k]);te+=e[k]}
+  for(k in d){d[k]=Math.round(d[k]);td+=d[k]}
+  return {e:e,d:d,te:te,td:td,net:te-td,hourly:hourly,otRate:otRate,excess:excess,ot:ot,leave:leave,free:free,lunchDiff:lunchDiff,insurable:Math.round(insurable),insRate:F('insRate'),taxBase:Math.round(taxBase),tax:Math.round(tax)};
+}
+function curMonthObj(){
+  var o={};MIN.forEach(function(k){o[k]=$(k).value});return o;
+}
+function calc(){
+  var r=viewSnap||compute(curMonthObj()),u=' '+F('unit'),h='';
+  if(!F('base')){
+    $('result').innerHTML='<div class="warn">ابتدا از تب «تنظیمات ثابت» مزد ماهانه و بقیه مزایا را وارد و ذخیره کنید.</div>';
+    return;
+  }
+  if(viewSnap){
+    h+='<div class="warn">نمایش مقادیر ذخیره‌شدهٔ این ماه — با تنظیمات امروز دوباره حساب نشده است.</div><button class="btn sec" onclick="viewSnap=null;calc()">بازگشت به محاسبهٔ زنده</button>';
+  }
+  h+='<h3>مزایا</h3><table>';
+  for(var k in r.e){
+    if(k==='حق ناهاری'){
+      h+='<tr><td>'+k+' <small style="color:var(--mut)">('+fh(r.lunchDiff)+' وعده)</small></td><td class="'+(r.e[k]<0?'neg':'')+'">'+fmt(r.e[k])+'</td></tr>';
+    }else if(k==='اضافه‌کاری'){
+      h+='<tr><td>'+k+' <small style="color:var(--mut)">('+fh(r.ot)+' ساعت)</small></td><td>'+fmt(r.e[k])+'</td></tr>';
+    }else h+='<tr><td>'+k+'</td><td>'+fmt(r.e[k])+'</td></tr>';
+  }
+  h+='<tr><td><b>جمع مزایا</b></td><td class="pos">'+fmt(r.te)+'</td></tr></table>';
+  h+='<h3 style="margin-top:16px">کسورات</h3><table>';
+  for(var j in r.d){
+    if(j==='بیمه تأمین اجتماعی'){
+      h+='<tr><td>'+j+' <small style="color:var(--mut)">('+fmt(r.insurable)+' × ٪'+fh(r.insRate)+')</small></td><td>'+fmt(r.d[j])+'</td></tr>';
+    }else if(j==='مالیات حقوق'){
+      h+='<tr><td>'+j+' <small style="color:var(--mut)">(مبنای مشمول: '+fmt(r.taxBase)+')</small></td><td>'+fmt(r.d[j])+'</td></tr>';
+    }else if(j==='کسر مرخصی مازاد'){
+      h+='<tr><td>'+j+' <small style="color:var(--mut)">('+fh(r.excess)+' ساعت)</small></td><td class="neg">'+fmt(r.d[j])+'</td></tr>';
+    }else h+='<tr><td>'+j+'</td><td>'+fmt(r.d[j])+'</td></tr>';
+  }
+  h+='<tr><td><b>جمع کسورات</b></td><td class="neg">'+fmt(r.td)+'</td></tr></table>';
+  h+='<table><tr class="tot"><td><b>خالص پرداختی</b></td><td class="pos">'+fmt(r.net)+u+'</td></tr></table>';
+  if(r.leave>0){
+    h+='<div class="hint">مرخصی '+fh(r.leave)+' ساعت؛ '+fh(Math.min(r.leave,r.free))+' ساعت مجاز، '+fh(r.excess)+' ساعت مازاد به نرخ عادی ساعتی کسر شد.</div>';
+  }
+  h+='<div class="hint">نرخ ساعتی: '+fmt(r.hourly)+' | نرخ اضافه‌کاری: '+fmt(r.otRate)+u+' | مبنای مشمول بیمه: '+fmt(r.insurable)+' | مبنای مشمول مالیات: '+fmt(r.taxBase)+'</div>';
+  $('result').innerHTML=h;
+}
+
+// تاریخچه
+function key(){return $('mYear').value+'-'+('0'+(+$('mMonth').value+1)).slice(-2)}
+function saveMonth(){
+  var m=curMonthObj();m.month=$('mMonth').value;m.year=$('mYear').value;
+  var r=compute(m);m.net=r.net;
+  // عکس لحظه: خط‌های محاسبه‌شده با همین ماه ذخیره می‌شوند
+  m.snap={e:r.e,d:r.d,te:r.te,td:r.td,net:r.net,hourly:r.hourly,otRate:r.otRate,excess:r.excess,ot:r.ot,leave:r.leave,free:r.free,lunchDiff:r.lunchDiff,insurable:r.insurable,insRate:r.insRate,taxBase:r.taxBase,tax:r.tax};
+  db.history[key()]=m;persist();renderHist();toast('ذخیره شد');
+}
+function renderHist(){
+  var ks=Object.keys(db.history).sort().reverse();
+  if(!ks.length){$('hist').innerHTML='<div class="hint">هنوز ماهی ذخیره نشده.</div>';return}
+  $('hist').innerHTML=ks.map(function(k){
+    var m=db.history[k];
+    return '<div class="hist"><span>'+MONTHS[m.month]+' '+m.year+'<br><small style="color:var(--mut)">'+fmt(m.net||0)+'</small></span>'
+      +'<button onclick="loadMonth(\''+k+'\')">باز کردن</button>'
+      +'<button onclick="delMonth(\''+k+'\')">حذف</button></div>';
+  }).join('');
+}
+function loadMonth(k){
+  var m=db.history[k];if(!m)return;
+  $('mMonth').value=m.month;$('mYear').value=m.year;
+  MIN.forEach(function(x){$(x).value=m[x]!=null?m[x]:''});
+  viewSnap=m.snap||null; // ماه‌های قدیمیِ بدون عکس، مثل قبل زنده حساب می‌شوند
+  saveDraft();calc();window.scrollTo(0,0);
+}
+function delMonth(k){if(confirm('این ماه حذف شود؟')){delete db.history[k];persist();renderHist()}}
+
+// پشتیبان
+function backup(){
+  var t=JSON.stringify(db);$('bk').value=t;
+  try{navigator.clipboard.writeText(t).then(function(){toast('کپی شد')},function(){toast('متن را دستی کپی کنید')})}
+  catch(e){$('bk').select();toast('متن را دستی کپی کنید')}
+}
+function restore(){
+  try{
+    var o=JSON.parse($('bk').value);
+    if(!o||typeof o!=='object'||!o.fixed)throw 0;
+    db={fixed:o.fixed||{},history:o.history||{},draft:o.draft||{}};
+    persist();buildFixed();loadDraft();renderHist();calc();toast('بازیابی شد');
+  }catch(e){toast('متن پشتیبان معتبر نیست')}
+}
+function wipe(){
+  if(confirm('همه اطلاعات پاک شود؟ این کار برگشت ندارد.')){
+    db={fixed:{},history:{},draft:{}};persist();buildFixed();loadDraft();renderHist();calc();toast('پاک شد');
+  }
+}
+
+buildFixed();loadDraft();renderHist();calc();
+if(!F('base'))tab(2);
+</script>
+</body>
+</html>
