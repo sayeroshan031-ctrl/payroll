@@ -86,7 +86,7 @@ td:last-child{text-align:left;font-weight:600;white-space:nowrap}
       <div><label>ناهار خورده‌شده (تعداد)</label><input id="eaten" inputmode="numeric" placeholder="0"></div>
       <div><label>ناهار تعلق‌گرفته (تعداد)</label><input id="entitled" inputmode="numeric" placeholder="0"></div>
     </div>
-    <label>مساعده (کسر)</label><input id="advance" inputmode="decimal" placeholder="0">
+    <label>مساعده (کسر)</label><input id="advance" inputmode="numeric" placeholder="0">
     <div class="hint">حقوق پایه و مزایای ثابت همیشه برای ماه کامل محاسبه می‌شود. نرخ ساعتی بر مبنای ۳۰ روز است.</div>
   </div>
   <div class="card" id="result"></div>
@@ -148,6 +148,25 @@ function num(v){
   var n=parseFloat(v);return isNaN(n)?0:n;
 }
 function fmt(n){return Math.round(n).toLocaleString('fa-IR')}
+// فیلدهای مبلغی: هنگام تایپ سه‌رقم سه‌رقم جدا می‌شوند؛ محاسبه با num() جداکننده‌ها را حذف می‌کند
+var MONEY=['base','marriage','housing','grocery','child','seniority','shift','lunchRate','insSup','installment','taxExempt'];
+function groupStr(v){
+  var d=String(v==null?'':v).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})
+    .replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'');
+  return d.replace(/\B(?=(\d{3})+(?!\d))/g,'٬');
+}
+function groupInput(el){
+  var pos=el.selectionStart==null?el.value.length:el.selectionStart;
+  var digitsBefore=el.value.slice(0,pos).replace(/[^0-9۰-۹٠-٩]/g,'').length;
+  el.value=groupStr(el.value);
+  var i=0,seen=0;
+  while(i<el.value.length&&seen<digitsBefore){if(/[0-9]/.test(el.value[i]))seen++;i++}
+  try{el.setSelectionRange(i,i)}catch(e){}
+}
+document.addEventListener('input',function(ev){
+  var el=ev.target;if(!el||!el.id)return;
+  if(el.id==='advance'||(el.id.indexOf('fx_')===0&&MONEY.indexOf(el.id.slice(3))>=0))groupInput(el);
+});
 function fh(n){return (Math.round(n*100)/100).toLocaleString('fa-IR')}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
 function tab(n){
@@ -158,13 +177,15 @@ function buildFixed(){
   function mk(list,box){
     $(box).innerHTML=list.map(function(f){
       var v=db.fixed[f[0]];if(v==null)v='';
-      return '<label>'+f[1]+'</label><input id="fx_'+f[0]+'" inputmode="decimal" value="'+v+'">';
+      var money=MONEY.indexOf(f[0])>=0;
+      return '<label>'+f[1]+'</label><input id="fx_'+f[0]+'" inputmode="'+(money?'numeric':'decimal')+'" value="'+(money&&v!==''?groupStr(v):v)+'">';
     }).join('');
   }
   mk(EARN,'fxEarn');mk(DED,'fxDed');
   $('fxPar').innerHTML=PAR.map(function(f){
     var v=db.fixed[f[0]];if(v==null)v=f[2];
-    return '<label>'+f[1]+'</label><input id="fx_'+f[0]+'" '+(f[0]==='unit'?'style="direction:rtl"':'inputmode="decimal"')+' value="'+v+'">';
+    var money=MONEY.indexOf(f[0])>=0;
+    return '<label>'+f[1]+'</label><input id="fx_'+f[0]+'" '+(f[0]==='unit'?'style="direction:rtl"':'inputmode="'+(money?'numeric':'decimal')+'"')+' value="'+(money?groupStr(v):v)+'">';
   }).join('');
 }
 function saveFixed(){
@@ -190,7 +211,7 @@ function loadDraft(){
   var d=db.draft||{};
   $('mMonth').value=d.month!=null?d.month:8;
   $('mYear').value=d.year||'1405';
-  MIN.forEach(function(k){$(k).value=d[k]!=null?d[k]:''});
+  MIN.forEach(function(k){$(k).value=d[k]!=null?(k==='advance'?groupStr(d[k]):d[k]):''});
 }
 function saveDraft(){
   var d={month:$('mMonth').value,year:$('mYear').value};
@@ -320,7 +341,7 @@ function renderHist(){
 function loadMonth(k){
   var m=db.history[k];if(!m)return;
   $('mMonth').value=m.month;$('mYear').value=m.year;
-  MIN.forEach(function(x){$(x).value=m[x]!=null?m[x]:''});
+  MIN.forEach(function(x){$(x).value=m[x]!=null?(x==='advance'?groupStr(m[x]):m[x]):''});
   viewSnap=m.snap||null; // ماه‌های قدیمیِ بدون عکس، مثل قبل زنده حساب می‌شوند
   saveDraft();calc();window.scrollTo(0,0);
 }
