@@ -90,7 +90,7 @@ td:last-child{text-align:left;font-weight:600;white-space:nowrap}
   <div class="pane" id="mp3">
     <div class="card" id="resultTotal"></div>
     <button class="btn" onclick="saveMonth()">ذخیره این ماه در تاریخچه</button>
-    <button class="btn sec" onclick="window.print()">پرینت فیش حقوقی (PDF)</button>
+    <button class="btn sec" onclick="calc();window.print()">پرینت فیش حقوقی (PDF)</button>
     <div class="card" style="margin-top:14px">
       <h3>تاریخچه</h3>
       <div id="hist"></div>
@@ -101,7 +101,6 @@ td:last-child{text-align:left;font-weight:600;white-space:nowrap}
     <button class="btn" id="mNext" onclick="step('m',1)">مرحلهٔ بعدی</button>
   </div>
 </section>
-<div id="payslip"></div>
 
 <section id="s2">
   <div class="stepbar"><span id="fStepLabel"></span><span class="stepdots" id="fDots"></span></div>
@@ -135,6 +134,7 @@ td:last-child{text-align:left;font-weight:600;white-space:nowrap}
 </section>
 
 </main>
+<div id="payslip"></div>
 <div id="toast"></div>
 
 <script>
